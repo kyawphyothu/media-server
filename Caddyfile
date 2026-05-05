@@ -1,0 +1,11 @@
+# Jellyfin — HTTP only on this hostname (Tailscale / MagicDNS / split DNS).
+# Replace mydomain.com with your real domain if different.
+# Explicit :80 avoids Caddy automatic HTTPS (no public Let's Encrypt needed).
+#
+# In Jellyfin: Dashboard → Networking → set “Published server URL” to
+# http://media.mydomain.com and add your Docker LAN / bridge subnet under
+# “Known proxies” if the UI mis-detects client IPs.
+
+movie.kyawphyothu.com:80 {
+	reverse_proxy jellyfin:8096
+}
